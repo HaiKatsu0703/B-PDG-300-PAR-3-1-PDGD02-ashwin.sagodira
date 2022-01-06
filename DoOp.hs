@@ -1,6 +1,3 @@
-main = do
-    return []
-
 myLength :: [a] -> Int
 myLength (_:a) = 1 + myLength a
 myLength [] = 0
@@ -19,7 +16,7 @@ safeDiv i k = Just (i `div` k)
 safeNth :: [a] -> Int -> Maybe a
 safeNth  k@(z:zs) n
     | n > myLength k = Nothing
-    | n < 0 = Nothing
+    | n <= 0 = Nothing
     | n > 1 = safeNth zs (n - 1)
     | otherwise = Just z
 
@@ -31,3 +28,8 @@ myLookup x ((a, b):zs)
   | a == x = Just b
   | otherwise = myLookup x zs
 myLookup x [] = Nothing
+
+
+maybeDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
+maybeDo test  Nothing a = Nothing
+maybeDo test a Nothing = Nothing
