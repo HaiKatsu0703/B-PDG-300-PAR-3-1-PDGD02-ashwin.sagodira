@@ -16,7 +16,7 @@ safeDiv i k = Just (i `div` k)
 safeNth :: [a] -> Int -> Maybe a
 safeNth  k@(z:zs) n
     | n > myLength k = Nothing
-    | n <= 0 = Nothing
+    | n < 0 = Nothing
     | n > 1 = safeNth zs (n - 1)
     | otherwise = Just z
 
@@ -33,3 +33,12 @@ myLookup x [] = Nothing
 maybeDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
 maybeDo test  Nothing a = Nothing
 maybeDo test a Nothing = Nothing
+
+--isitDigit :: [Char] -> Bool
+--isitDigit str
+
+--readInt :: [Char] -> Maybe Int
+--readInt x
+--  | x < 0 = Nothing
+--  | x > 9 = Nothing
+--  | otherwise = Just x
