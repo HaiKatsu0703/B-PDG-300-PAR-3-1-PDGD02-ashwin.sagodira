@@ -21,4 +21,13 @@ safeNth  k@(z:zs) n
     | n > myLength k = Nothing
     | n < 0 = Nothing
     | n > 1 = safeNth zs (n - 1)
-    | otherwise  = Just z
+    | otherwise = Just z
+
+safeSucc :: Maybe Int -> Maybe Int
+safeSucc (Just a) = Just (a + 1)
+
+myLookup :: Eq a => a -> [(a, b)] -> Maybe b
+myLookup x ((a, b):zs)
+  | a == x = Just b
+  | otherwise = myLookup x zs
+myLookup x [] = Nothing
