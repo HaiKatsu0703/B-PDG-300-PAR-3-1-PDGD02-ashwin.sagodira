@@ -15,7 +15,7 @@ NAME = doop
 CC = ghci
 
 $(NAME):
-		ghci $(SRC)
+		$(CC) $(SRC)
 
 all:	$(NAME)
 
