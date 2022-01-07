@@ -60,6 +60,4 @@ isDigit (str:strx)  = case ((myElem str ['1' .. '9']), strx) of
 
 
 readInt :: [Char] -> Maybe Int
-readInt str = case isDigit str of
-  True -> Just (read str)
-  False -> Nothing
+readInt str = if isDigit str then Just (read str) else Nothing
