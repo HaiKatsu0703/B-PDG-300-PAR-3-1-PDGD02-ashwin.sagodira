@@ -54,7 +54,8 @@ maybeDo test a Nothing = Nothing
 -------Task07-------
 isDigit :: [Char] -> Bool
 isDigit [] = False
-isDigit (str:strx)  = case (myElem str ['1', '2', '3', '4', '5', '6', '7', '8', '9', '-'], strx) of
+isDigit (str:strx)  = case (myElem str ['1', '2', '3', '4', '5', '6', '7',
+  '8', '9', '-'], strx) of
   (True, []) -> True
   (True, strx) -> isDigit strx
   (False, strx) -> False
@@ -65,8 +66,6 @@ readInt str = if isDigit str then Just (read str) else Nothing
 
 
 
--------Task08-------
+---------Task08-------
 --getLineLength :: IO Int
---getLineLength = do
---  str <- getLine
---  Just myLength str
+--getLineLength -> IO Int
