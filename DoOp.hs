@@ -66,6 +66,6 @@ readInt str = if isDigit str then Just (read str) else Nothing
 
 
 
----------Task08-------
+-------Task08-------
 --getLineLength :: IO Int
---getLineLength -> IO Int
+--getLineLength = do read <$> getLine
