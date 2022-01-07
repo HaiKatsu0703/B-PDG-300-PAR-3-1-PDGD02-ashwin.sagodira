@@ -2,6 +2,10 @@ myLength :: [a] -> Int
 myLength (_:a) = 1 + myLength a
 myLength [] = 0
 
+myHead :: [a] -> a
+myHead (a:_) = a
+myHead [] = error "The list is empty"
+
 
 -------Task01-------
 myElem :: Eq a => a -> [a] -> Bool
@@ -45,11 +49,17 @@ maybeDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
 maybeDo test  Nothing a = Nothing
 maybeDo test a Nothing = Nothing
 
---isitDigit :: [Char] -> Bool
---isitDigit str
 
---readInt :: [Char] -> Maybe Int
---readInt x
---  | x < 0 = Nothing
---  | x > 9 = Nothing
---  | otherwise = Just x
+
+isDigit :: [Char] -> Bool
+isDigit [] = False
+isDigit (str:strx)  = case ((myElem str ['1' .. '9']), strx) of
+  (True, []) -> True
+  (True, strx) -> isDigit strx
+  (False, strx) -> False
+
+
+readInt :: [Char] -> Maybe Int
+readInt str = case isDigit str of
+  True -> Just (read str)
+  False -> Nothing
